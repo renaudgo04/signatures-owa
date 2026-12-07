@@ -40,7 +40,7 @@ Le webmail Outlook Web App (Exchange) proposé par OVHcloud ne gère qu'une seul
 ## Installation
 
 ### Depuis le Chrome Web Store
-*(lien à venir)*
+**[Installer Signatures OWA depuis le Chrome Web Store](https://chromewebstore.google.com/detail/bjjbgebjcofbnldemkbbdbciacmmdhcj)**
 
 ### Depuis le code source
 1. Téléchargez ce dépôt (bouton **Code › Download ZIP**) et décompressez-le.
@@ -106,4 +106,4 @@ Outlook, Outlook Web App et Exchange sont des marques de Microsoft Corporation. 
 
 ### English
 
-**Signatures OWA** is a Chrome extension that adds a *Choose signature* button to Outlook Web App hosted by OVHcloud (`*.mail.ovh.net`). Teams share one HTML template with tags (`{{prenom}}`, `{{fonction}}`, `{{image:logo}}`, conditional blocks), images are stored inside the extension, settings sync through the user's Google account, and no data ever leaves Chrome. The interface is in French. MIT licensed.
+**[Signatures OWA](https://chromewebstore.google.com/detail/bjjbgebjcofbnldemkbbdbciacmmdhcj)** is a Chrome extension that adds a *Choose signature* button to Outlook Web App hosted by OVHcloud (`*.mail.ovh.net`). Teams share one HTML template with tags (`{{prenom}}`, `{{fonction}}`, `{{image:logo}}`, conditional blocks), images are stored inside the extension, settings sync through the user's Google account, and no data ever leaves Chrome. The interface is in French. MIT licensed.
