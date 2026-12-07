@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 3.0.2
+- « Intégrer les images » enregistre aussitôt le modèle avec les balises `{{image:…}}` : il ne garde plus les liens externes si on oublie de cliquer sur Enregistrer.
+- Le message indique quel site n'a pas fourni son image et comment la remplacer.
+
 ## 3.0.1
 - Bouton « Choisir la signature » aligné sur « Ignorer » (même hauteur, même centre) : il n'est plus décalé ni coupé dans la barre d'outils d'OWA.
 

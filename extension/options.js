@@ -561,6 +561,7 @@ async function importRemoteImages(html) {
   const cache = new Map();
   const added = [];
   let ok = 0, failed = 0;
+  const failedHosts = new Set();
   for (const img of imgs) {
     const url = img.getAttribute('src');
     if (!cache.has(url)) {
@@ -585,6 +586,7 @@ async function importRemoteImages(html) {
       } catch (e) {
         cache.set(url, null);
         failed++;
+        failedHosts.add((() => { try { return new URL(url).hostname; } catch (x) { return url; } })());
       }
     }
     const code = cache.get(url);
@@ -592,11 +594,11 @@ async function importRemoteImages(html) {
   }
   if (ok && !(await persist())) {
     state.images = state.images.filter((x) => !added.includes(x.id));
-    return { html, ok: 0, failed: imgs.length };
+    return { html, ok: 0, failed: imgs.length, hosts: [] };
   }
   renderImages(); renderTags();
   const styles = Array.from(doc.head.querySelectorAll('style')).map((st) => st.outerHTML).join('');
-  return { html: styles + doc.body.innerHTML, ok, failed };
+  return { html: styles + doc.body.innerHTML, ok, failed, hosts: Array.from(failedHosts) };
 }
 
 /* ---------- infos communes ---------- */
@@ -643,7 +645,10 @@ $('imgImportBtn').addEventListener('click', async () => {
   const r = await importRemoteImages(html);
   loadEditor(r.html);
   dirty = true;
-  status(r.ok + ' image(s) enregistrée(s) dans l’extension' + (r.failed ? ', ' + r.failed + ' non récupérée(s)' : '') + '. Pensez à enregistrer.', !r.failed);
+  // Le modèle est enregistré tout de suite : sinon il garderait les liens externes.
+  if (r.ok) await saveTpl();
+  status(r.ok + ' image(s) enregistrée(s) dans l’extension et modèle enregistré' +
+    (r.failed ? '. ' + r.failed + ' image(s) non récupérée(s) (' + r.hosts.join(', ') + ') : ajoutez-la depuis votre ordinateur dans l’onglet Images, puis remplacez son adresse par sa balise {{image:…}}.' : '.'), !r.failed);
 });
 document.querySelectorAll('[data-goto]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
