@@ -22,9 +22,9 @@
 #sigowa-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- v2 : bouton pilule « Choisir la signature » ---------- */
-.sigowa-holder { display: inline-flex !important; align-items: center; vertical-align: middle; margin: 0 6px; }
+.sigowa-holder { display: inline-flex !important; align-items: center; vertical-align: top; margin: 0 6px; height: auto !important; overflow: visible !important; }
 button.sigowa-btn {
-  display: inline-flex !important; align-items: center; gap: 7px; height: 32px; padding: 0 14px 0 12px; margin: 0;
+  display: inline-flex !important; align-items: center; gap: 7px; height: 32px; padding: 0 14px 0 12px; margin: 0; line-height: 1; box-sizing: border-box; vertical-align: top;
   background: #2bb5b0; color: #fff; border: 0; border-radius: 16px; cursor: pointer;
   font: 600 14px "Segoe UI", "Segoe UI Web (West European)", Tahoma, Arial, sans-serif; white-space: nowrap;
   box-shadow: 0 1px 2px rgba(0, 0, 0, .15); transition: background .15s, box-shadow .15s;

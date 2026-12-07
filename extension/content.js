@@ -341,12 +341,14 @@
       const send = findSendButton(toolbar);
       if (!send || !isVisible(send)) return;
       placed = true;
-      if (toolbar.querySelector('.sigowa-btn')) return;
+      const existing = toolbar.querySelector('.sigowa-btn');
+      if (existing) { alignTo(existing); return; }
       const buttons = Array.from(toolbar.querySelectorAll('button')).filter(isVisible);
       const ref = buttons.find((b) => DISCARD_LABELS.includes(label(b))) || send;
       let holder = ref.closest('[role="presentation"]');
       if (!holder || !toolbar.contains(holder)) holder = ref;
       const btn = makeButton(false);
+      btn.__ref = ref;
       if (holder !== ref) {
         const box = holder.cloneNode(false);
         box.removeAttribute('style');
@@ -357,6 +359,7 @@
       } else {
         ref.after(btn);
       }
+      alignTo(btn);
     });
 
     // Secours : aucune barre reconnue mais un message en rédaction → bouton au-dessus du message
@@ -375,6 +378,28 @@
       });
     }
   }
+  /* Aligne le bouton sur « Ignorer » : même hauteur (au plus 32 px) et même centre vertical,
+     quelle que soit la mise en page de la barre (certaines versions d'OWA décalent ou coupent le bouton). */
+  function alignTo(btn) {
+    const ref = btn.__ref;
+    if (!ref || !ref.isConnected || !isVisible(ref)) return;
+    const r = ref.getBoundingClientRect();
+    if (!r.height) return;
+    const h = Math.max(24, Math.min(32, Math.round(r.height - 4)));
+    if (btn.style.height !== h + 'px') {
+      btn.style.setProperty('height', h + 'px', 'important');
+      btn.style.setProperty('border-radius', Math.round(h / 2) + 'px', 'important');
+    }
+    const box = btn.parentElement && btn.parentElement.classList.contains('sigowa-holder') ? btn.parentElement : btn;
+    const cur = parseFloat(box.style.top) || 0;
+    const b = btn.getBoundingClientRect();
+    const diff = Math.round((r.top + r.height / 2) - (b.top + b.height / 2));
+    if (Math.abs(diff) >= 1) {
+      box.style.setProperty('position', 'relative', 'important');
+      box.style.setProperty('top', (cur + diff) + 'px', 'important');
+    }
+  }
+
   function positionFloat(ed) {
     const b = ed.__sigowaFloat;
     const r = ed.getBoundingClientRect();

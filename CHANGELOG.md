@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 3.0.1
+- Bouton « Choisir la signature » aligné sur « Ignorer » (même hauteur, même centre) : il n'est plus décalé ni coupé dans la barre d'outils d'OWA.
+
 ## 3.0.0
 - Import d'une signature HTML depuis un fichier, avec conversion automatique : prénom, nom et fonction remplacés par des balises, styles `<style>` recopiés dans le HTML (mode sombre conservé), images externes enregistrées dans l'extension.
 - Bouton « Intégrer les images dans l'extension » (autorisation d'hôte facultative, demandée au clic).

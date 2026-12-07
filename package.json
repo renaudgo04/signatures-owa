@@ -1,6 +1,6 @@
 {
   "name": "signatures-owa",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "description": "Extension Chrome : plusieurs signatures HTML pour Outlook Web App (OVHcloud), avec balises, images intégrées et synchronisation Google.",
   "author": "Renaud Godefroid",

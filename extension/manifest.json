@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Signatures OWA",
   "short_name": "Signatures OWA",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Plusieurs signatures HTML pour Outlook Web App (OVH) : prénom variable, images intégrées, synchro avec le compte Google.",
   "author": "Renaud Godefroid",
   "homepage_url": "https://github.com/renaudgo04/signatures-owa",
