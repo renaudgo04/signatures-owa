@@ -1,0 +1,20 @@
+# Journal des versions
+
+## 3.0.0
+- Import d'une signature HTML depuis un fichier, avec conversion automatique : prénom, nom et fonction remplacés par des balises, styles `<style>` recopiés dans le HTML (mode sombre conservé), images externes enregistrées dans l'extension.
+- Bouton « Intégrer les images dans l'extension » (autorisation d'hôte facultative, demandée au clic).
+- Infos communes (balises personnalisées identiques pour toute l'équipe).
+- Blocs conditionnels `{{#cle}}…{{/cle}}` et `{{^cle}}…{{/cle}}`, balise `{{initiales}}`.
+- Raccourci dans le message : `//AB` puis Espace ou Entrée.
+- Corbeille dans la liste des modèles.
+- Nouveau logo, page « À propos », licence MIT, règles de confidentialité.
+
+## 2.0.0
+- Bouton « Choisir la signature » après « Ignorer », menu avec la liste de l'équipe.
+- Modèles à balises (`{{prenom}}`, `{{nom}}`, `{{fonction}}`, `{{email}}`, `{{telephone}}`, `{{image:…}}`).
+- Synchronisation avec le compte Google (`chrome.storage.sync`, découpage en morceaux).
+- Images stockées dans l'extension.
+- Fonctionne sur toutes les adresses `*.mail.ovh.net`.
+
+## 1.0.0
+- Première version : plusieurs signatures HTML, éditeur visuel et code, insertion dans Outlook Web App.

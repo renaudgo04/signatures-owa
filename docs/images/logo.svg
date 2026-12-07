@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fd0c8"/>
+      <stop offset="1" stop-color="#16807c"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef8f7"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0b4f4c" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <!-- carte / e-mail -->
+  <g filter="url(#sh)">
+    <rect x="24" y="30" width="80" height="62" rx="9" fill="url(#card)"/>
+  </g>
+  <path d="M27 36 L64 61 L101 36" fill="none" stroke="#bfe6e3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- signature manuscrite -->
+  <path d="M30 84 C 36 70, 44 66, 46 74 C 48 82, 40 90, 44 88 C 50 84, 54 72, 58 76 C 61 79, 58 86, 62 86 C 67 86, 70 76, 75 78 C 79 80, 77 86, 82 85 C 86 84, 90 80, 96 80"
+        fill="none" stroke="#16807c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- plume -->
+  <g transform="translate(98 78) rotate(-38)">
+    <path d="M0 0 L5 -4 L22 -4 L26 0 L22 4 L5 4 Z" fill="#ffffff" stroke="#16807c" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="11" cy="0" r="1.8" fill="#16807c"/>
+  </g>
+</svg>

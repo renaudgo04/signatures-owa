@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Signatures OWA · Réglages</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <header class="bar big">
+    <img src="icons/icon48.png" alt=""><span>Signatures OWA</span><small>Réglages</small>
+    <span class="spacer"></span>
+    <span class="sync" id="sync" title="Espace utilisé dans la synchronisation du compte Google (limite Chrome : 100 Ko)">
+      <span class="sync-dot"></span><span id="syncText">Synchronisé</span>
+      <span class="meter"><span id="meterFill"></span></span>
+    </span>
+  </header>
+
+  <nav class="nav" role="tablist">
+    <button class="navtab active" data-page="templates" type="button">Modèles de signature</button>
+    <button class="navtab" data-page="team" type="button">Équipe</button>
+    <button class="navtab" data-page="images" type="button">Images</button>
+    <button class="navtab" data-page="device" type="button">Ce poste &amp; sauvegarde</button>
+    <button class="navtab" data-page="about" type="button">À propos</button>
+  </nav>
+
+  <!-- ============ MODÈLES ============ -->
+  <main class="page" id="page-templates">
+    <div class="layout">
+      <aside class="side">
+        <button id="newTpl" class="primary wide" type="button">+ Nouveau modèle</button>
+        <button id="pasteTpl" class="ghost wide" type="button">Importer une signature HTML…</button>
+        <ul id="tplList" class="siglist"></ul>
+
+        <section class="box tags-box">
+          <h3>Balises</h3>
+          <p class="small">Placez-les dans le modèle : elles sont remplacées par les infos de la personne choisie au moment d'insérer la signature. Cliquez pour l'insérer au curseur.</p>
+          <h4>Personne</h4>
+          <div id="tagList" class="taglist"></div>
+          <h4>Infos communes <a href="#" class="small-link" data-goto="team">modifier</a></h4>
+          <div id="globalTagList" class="taglist"></div>
+          <h4>Images <a href="#" class="small-link" data-goto="images">gérer</a></h4>
+          <div id="imgTagList" class="taglist"></div>
+          <details class="help">
+            <summary>Afficher un bloc seulement si une info existe</summary>
+            <p class="small"><code>{{#telephone}}Tél. {{telephone}}{{/telephone}}</code> : la ligne n'apparaît que si la personne a un téléphone.<br><code>{{^email}}info@…{{/email}}</code> : affiché seulement si l'info est vide.</p>
+          </details>
+        </section>
+      </aside>
+
+      <section class="editor" id="editorPane">
+        <div class="row">
+          <label class="field grow">Nom du modèle
+            <input id="tplName" type="text" placeholder="Ex. : Signature d'équipe, Service client, Réponse courte…" maxlength="60">
+          </label>
+          <label class="check default"><input type="checkbox" id="isDefault"> Modèle par défaut</label>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="visual" type="button">Visuel</button>
+          <button class="tab" data-tab="code" type="button">Code HTML</button>
+          <span class="tabhint" id="tabhint">Collez une signature copiée (Word, site, ancien e-mail) ou écrivez-la.</span>
+        </div>
+
+        <div class="mini-tools" id="miniTools">
+          <button type="button" data-cmd="bold" title="Gras"><b>G</b></button>
+          <button type="button" data-cmd="italic" title="Italique"><i>I</i></button>
+          <button type="button" data-cmd="underline" title="Souligné"><u>S</u></button>
+          <button type="button" data-cmd="createLink" title="Lien">Lien</button>
+          <select id="imgPick" title="Insérer une image de l'extension"><option value="">Image…</option></select>
+          <button type="button" data-cmd="removeFormat" title="Effacer la mise en forme">Effacer le format</button>
+        </div>
+        <div id="visual" class="visual" contenteditable="true" spellcheck="true"></div>
+        <textarea id="code" class="code" spellcheck="false" hidden placeholder="&lt;p&gt;Bien à vous,&lt;/p&gt;&#10;&lt;p&gt;&lt;b&gt;{{prenom}}&lt;/b&gt;, &lt;i&gt;{{fonction}}&lt;/i&gt;&lt;/p&gt;"></textarea>
+
+        <div class="preview-head">
+          <span>Aperçu pour</span>
+          <select id="previewPerson"></select>
+        </div>
+        <div id="preview" class="preview" aria-label="Aperçu de la signature"></div>
+        <ul id="warnings" class="warnings"></ul>
+
+        <div class="fixbar" id="fixbar" hidden>
+          <button id="inlineBtn" class="ghost" type="button" hidden>Intégrer les styles</button>
+          <button id="imgImportBtn" class="ghost" type="button" hidden>Intégrer les images dans l'extension</button>
+        </div>
+
+        <div class="actions">
+          <button id="saveTpl" class="primary" type="button">Enregistrer</button>
+          <button id="dupTpl" class="ghost" type="button">Dupliquer</button>
+          <button id="upTpl" class="ghost" type="button" title="Monter">↑</button>
+          <button id="downTpl" class="ghost" type="button" title="Descendre">↓</button>
+          <span class="spacer"></span>
+          <button id="delTpl" class="danger" type="button">Supprimer</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ ÉQUIPE ============ -->
+  <main class="page" id="page-team" hidden>
+    <div class="narrow">
+      <h2>Équipe</h2>
+      <p class="small">Chaque personne apparaît dans le menu « Choisir la signature » du webmail. Seul le prénom est obligatoire ; les autres champs servent si le modèle utilise la balise correspondante. Raccourci : dans un message, tapez <b>//</b> suivi du raccourci (par ex. <b>//AB</b>) puis Espace ou Entrée, la signature s'insère à cet endroit. Enregistrement automatique.</p>
+      <table class="team">
+        <thead><tr><th>Prénom <code>{{prenom}}</code></th><th>Nom <code>{{nom}}</code></th><th>Fonction <code>{{fonction}}</code></th><th>E-mail <code>{{email}}</code></th><th>Téléphone <code>{{telephone}}</code></th><th title="Tapez //AB puis Espace dans un message pour insérer la signature">Raccourci <code>//AB</code></th><th></th></tr></thead>
+        <tbody id="teamBody"></tbody>
+      </table>
+      <button id="addPerson" class="primary" type="button">+ Ajouter une personne</button>
+
+      <h2 class="spaced">Infos communes</h2>
+      <p class="small">Des balises identiques pour tout le monde (adresse e-mail générale, téléphone de l'entreprise, horaires…). Exemple : nom <code>email_general</code>, valeur <code>info@exemple.be</code>, puis <code>{{email_general}}</code> dans le modèle.</p>
+      <table class="team globals">
+        <thead><tr><th>Nom de la balise</th><th>Valeur</th><th></th></tr></thead>
+        <tbody id="globalsBody"></tbody>
+      </table>
+      <button id="addGlobal" class="primary" type="button">+ Ajouter une info commune</button>
+    </div>
+  </main>
+
+  <!-- ============ IMAGES ============ -->
+  <main class="page" id="page-images" hidden>
+    <div class="narrow">
+      <h2>Images</h2>
+      <p class="small">Les images sont enregistrées dans l'extension (et synchronisées avec le compte Google) : pas besoin de les héberger sur un site. Elles sont réduites automatiquement. Dans le modèle, utilisez la balise affichée sous chaque image.</p>
+      <button id="addImage" class="primary" type="button">+ Ajouter une image</button>
+      <input id="imageFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+      <label class="check inline"><input type="checkbox" id="imgCompact" checked> Optimiser pour la signature (largeur max. 400 px)</label>
+      <div id="imageGrid" class="imggrid"></div>
+    </div>
+  </main>
+
+  <!-- ============ CE POSTE ============ -->
+  <main class="page" id="page-device" hidden>
+    <div class="narrow">
+      <h2>Ce poste</h2>
+      <p class="small">Ces réglages ne concernent que cet ordinateur (ils ne sont pas synchronisés).</p>
+      <label class="field">Personne par défaut sur ce poste (raccourci Alt + Maj + S et insertion automatique)
+        <select id="devicePerson"></select>
+      </label>
+      <label class="check"><input type="checkbox" id="autoInsert"> Insérer automatiquement la signature dans chaque nouveau message, réponse ou transfert</label>
+
+      <h2>Sauvegarde</h2>
+      <p class="small">Modèles, équipe et images suivent automatiquement le compte Google connecté à Chrome (si la synchronisation Chrome est activée). Vous pouvez aussi garder une copie de sécurité.</p>
+      <div class="actions">
+        <button id="export" class="ghost" type="button">Exporter (fichier .json)</button>
+        <button id="importBtn" class="ghost" type="button">Importer un fichier .json</button>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ À PROPOS ============ -->
+  <main class="page" id="page-about" hidden>
+    <div class="narrow about">
+      <div class="about-head">
+        <img src="icons/icon128.png" alt="" width="72" height="72">
+        <div>
+          <h2>Signatures OWA</h2>
+          <p class="small">Version <span id="version"></span> · Signatures HTML pour Outlook Web App</p>
+        </div>
+      </div>
+
+      <h3>Confidentialité</h3>
+      <p>Signatures OWA ne collecte, ne vend et ne transmet aucune donnée. Les modèles, l'équipe, les infos communes et les images sont enregistrés dans le stockage de Google Chrome : sur cet ordinateur et, si la synchronisation Chrome est activée, dans le compte Google de l'utilisateur. Aucun serveur du développeur n'est utilisé, il n'y a ni publicité, ni statistiques, ni traceur.</p>
+      <p>L'extension ne lit pas vos e-mails : elle agit uniquement dans la fenêtre de rédaction du webmail, au moment où vous choisissez une signature.</p>
+      <p><a href="privacy.html" target="_blank">Lire les règles de confidentialité complètes</a></p>
+
+      <h3>Autorisations</h3>
+      <ul class="plain">
+        <li><b>Stockage</b> : enregistrer vos signatures et vos réglages.</li>
+        <li><b>Sites *.mail.ovh.net</b> : afficher le bouton « Choisir la signature » et insérer la signature dans le message.</li>
+        <li><b>Autres sites (facultatif, demandé au cas par cas)</b> : uniquement si vous cliquez sur « Intégrer les images », pour télécharger une fois les images d'une signature et les enregistrer dans l'extension.</li>
+      </ul>
+
+      <h3>Licence et mentions légales</h3>
+      <p>Auteur : Renaud Godefroid (Belgique).<br>
+      © 2026 Renaud Godefroid. Logiciel libre distribué sous <b>licence MIT</b> : vous pouvez l'utiliser, le copier, le modifier et le redistribuer, à condition de conserver la mention de copyright et le texte de la licence (fichier LICENSE).</p>
+      <p>Le logiciel est fourni « en l'état », sans garantie d'aucune sorte. Il appartient à l'utilisateur de vérifier le contenu de ses signatures et de ses e-mails avant envoi.</p>
+      <p>Outlook, Outlook Web App et Exchange sont des marques de Microsoft Corporation. OVHcloud est une marque d'OVH SAS. Signatures OWA est un projet indépendant, non affilié à Microsoft ni à OVHcloud et non approuvé par eux.</p>
+      <p><a href="https://github.com/renaudgo04/signatures-owa" target="_blank" rel="noopener">Code source, suggestions et signalement de problèmes sur GitHub</a></p>
+    </div>
+  </main>
+
+  <p id="status" class="status floating-status" role="status"></p>
+
+  <!-- importer une signature HTML -->
+  <dialog id="pasteDlg" class="dlg">
+    <h3>Importer une signature HTML</h3>
+    <p class="small">Choisissez le fichier .html de la signature ou collez son code. Les balises déjà présentes (<code>{{prenom}}</code>, <code>{{image:logo}}</code>…) sont reconnues.</p>
+    <div class="row">
+      <label class="field grow">Nom du modèle <input id="pasteName" type="text" maxlength="60" placeholder="Signature d'équipe"></label>
+      <button id="pasteFileBtn" class="primary" type="button">Choisir un fichier .html…</button>
+      <input id="pasteFile" type="file" accept=".html,.htm,text/html" hidden>
+    </div>
+    <textarea id="pasteCode" class="code" spellcheck="false" placeholder="ou collez le code HTML ici"></textarea>
+    <div class="opts">
+      <label class="check"><input type="checkbox" id="optAutoTag" checked> Remplacer le prénom, le nom et la fonction d'une personne de l'équipe par des balises</label>
+      <label class="check"><input type="checkbox" id="optInline" checked> Intégrer les styles (couleurs) dans le HTML pour Outlook et Gmail, en gardant le mode sombre</label>
+      <label class="check"><input type="checkbox" id="optImages" checked> Enregistrer les images hébergées ailleurs dans l'extension</label>
+    </div>
+    <div id="pasteReport" class="report"></div>
+    <div id="pasteTags" class="taglist"></div>
+    <div class="actions">
+      <button id="pasteOk" class="primary" type="button">Créer le modèle</button>
+      <button id="pasteCancel" class="ghost" type="button">Annuler</button>
+    </div>
+  </dialog>
+
+  <footer class="legal">
+    Les données restent dans Chrome : sur ce poste et dans la synchronisation de votre compte Google. Elles ne sont envoyées vers aucun autre serveur.
+    · Logiciel libre (licence MIT) · © 2026 Renaud Godefroid.
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

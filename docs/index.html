@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/logo-512.png">
+<title>Signatures OWA · Plusieurs signatures HTML pour Outlook Web App (OVHcloud)</title>
+<meta name="description" content="Extension Chrome libre : plusieurs signatures HTML dans Outlook Web App hébergé chez OVHcloud, un modèle à balises pour toute l'équipe, images intégrées, synchronisation avec le compte Google.">
+<style>
+  :root { --t: #2bb5b0; --t-dark: #16807c; --ink: #22272b; --mute: #5f666c; --bg: #f4f6f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: #fff; }
+  a { color: var(--t-dark); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  nav { border-bottom: 1px solid #e6eaec; }
+  nav .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
+  nav img { width: 34px; height: 34px; }
+  nav b { font-size: 17px; }
+  nav .sp { flex: 1; }
+  nav a.l { color: var(--mute); text-decoration: none; font-size: 14px; margin-left: 18px; }
+  nav a.l:hover { color: var(--t-dark); }
+  .hero { background: linear-gradient(180deg, #eef9f8 0%, #fff 100%); padding: 56px 0 24px; text-align: center; }
+  .hero img.logo { width: 96px; height: 96px; }
+  .hero h1 { font-size: 38px; line-height: 1.2; margin: 14px 0 10px; }
+  .hero p { font-size: 19px; color: var(--mute); max-width: 720px; margin: 0 auto 26px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; margin: 4px 6px; }
+  .btn.p { background: var(--t); color: #fff; }
+  .btn.p:hover { background: var(--t-dark); }
+  .btn.s { border: 1.5px solid var(--t); color: var(--t-dark); }
+  .shot { display: block; width: 100%; max-width: 960px; margin: 34px auto 0; border-radius: 10px; box-shadow: 0 12px 40px rgba(20,60,60,.18); }
+  section { padding: 56px 0; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 28px; text-align: center; margin: 0 0 30px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+  .card { background: #fff; border: 1px solid #e3e8ea; border-radius: 10px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--mute); font-size: 15px; }
+  code { background: #eef2f3; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+  .two img { width: 100%; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+  ol li { margin-bottom: 8px; }
+  .note { background: #e9f7f6; border-radius: 8px; padding: 16px 20px; }
+  footer { border-top: 1px solid #e6eaec; padding: 26px 0 40px; font-size: 13px; color: var(--mute); text-align: center; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } .hero h1 { font-size: 30px; } nav a.l { display: none; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <img src="images/logo-512.png" alt=""><b>Signatures OWA</b><span class="sp"></span>
+  <a class="l" href="#fonctions">Fonctions</a>
+  <a class="l" href="#installer">Installer</a>
+  <a class="l" href="confidentialite.html">Confidentialité</a>
+  <a class="l" href="https://github.com/renaudgo04/signatures-owa">GitHub</a>
+</div></nav>
+
+<div class="hero"><div class="wrap">
+  <img class="logo" src="images/logo-512.png" alt="Logo Signatures OWA">
+  <h1>Plusieurs signatures HTML<br>pour Outlook Web App</h1>
+  <p>Une extension Chrome libre et gratuite pour le webmail Exchange d'OVHcloud : un modèle commun à toute l'équipe, chacun choisit son prénom, la signature s'insère en un clic.</p>
+  <a class="btn p" href="#installer">Installer</a>
+  <a class="btn s" href="https://github.com/renaudgo04/signatures-owa">Voir le code source</a>
+  <img class="shot" src="images/choisir.png" alt="Le bouton « Choisir la signature » dans la fenêtre de rédaction du webmail">
+</div></div>
+
+<section id="fonctions"><div class="wrap">
+  <h2>Tout ce qu'OWA ne fait pas</h2>
+  <div class="grid">
+    <div class="card"><h3>Un bouton dans le message</h3><p>« Choisir la signature » s'affiche juste après « Ignorer », avec la liste de l'équipe et le dernier prénom utilisé.</p></div>
+    <div class="card"><h3>Un modèle, toute l'équipe</h3><p>Balises <code>{{prenom}}</code>, <code>{{fonction}}</code>, <code>{{email}}</code>… remplies selon la personne choisie, plus vos propres infos communes.</p></div>
+    <div class="card"><h3>Importez votre signature</h3><p>Déposez un fichier <code>.html</code> : prénom et fonction deviennent des balises, les styles sont intégrés, le mode sombre est conservé.</p></div>
+    <div class="card"><h3>Images intégrées</h3><p>Logo, bannière et icônes sont enregistrés dans l'extension et compressés automatiquement. Aucun hébergement externe.</p></div>
+    <div class="card"><h3>Raccourci <code>//AB</code></h3><p>Tapez deux barres obliques et des initiales dans le message, puis Espace : la signature de la personne s'insère.</p></div>
+    <div class="card"><h3>Synchronisée, privée</h3><p>Réglages synchronisés avec votre compte Google. Pas de serveur, pas de statistiques, aucune donnée envoyée.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap two">
+  <div>
+    <h2 style="text-align:left">Un éditeur pensé pour les balises</h2>
+    <p>Cliquez sur une balise pour l'insérer au curseur, voyez tout de suite l'aperçu pour chaque membre de l'équipe, passez du mode visuel au code HTML. Les blocs conditionnels <code>{{#telephone}}…{{/telephone}}</code> n'affichent une ligne que si l'information est remplie.</p>
+    <p>Un compteur indique l'espace utilisé dans le stockage synchronisé de Chrome (100 Ko).</p>
+  </div>
+  <img src="images/modele.png" alt="Éditeur de modèle avec balises et aperçu">
+</div></section>
+
+<section><div class="wrap two">
+  <img src="images/equipe.png" alt="Gestion de l'équipe et des infos communes">
+  <div>
+    <h2 style="text-align:left">L'équipe en un tableau</h2>
+    <p>Prénom, nom, fonction, e-mail, téléphone et raccourci pour chaque personne, et des infos communes (adresse générale, téléphone de l'entreprise) réutilisables dans tous les modèles. Export et import en <code>.json</code> pour équiper un nouveau poste en quelques secondes.</p>
+  </div>
+</div></section>
+
+<section class="alt" id="installer"><div class="wrap">
+  <h2>Installer</h2>
+  <div class="grid">
+    <div class="card"><h3>Chrome Web Store</h3><p>Lien bientôt disponible.</p></div>
+    <div class="card"><h3>Depuis le code source</h3>
+      <ol style="margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:15px">
+        <li>Téléchargez le <a href="https://github.com/renaudgo04/signatures-owa/archive/refs/heads/main.zip">dépôt en ZIP</a> et décompressez-le.</li>
+        <li>Ouvrez <code>chrome://extensions</code> et activez le mode développeur.</li>
+        <li>« Charger l'extension non empaquetée », dossier <code>extension/</code>.</li>
+      </ol></div>
+    <div class="card"><h3>Pour essayer</h3><p>Importez <a href="https://github.com/renaudgo04/signatures-owa/blob/main/examples/exemple-equipe.json">exemple-equipe.json</a> (entreprise fictive) depuis « Ce poste &amp; sauvegarde ».</p></div>
+  </div>
+  <p class="note" style="margin-top:24px">Conçue pour Outlook Web App (Exchange) sur <code>*.mail.ovh.net</code>. Interface en français.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <a href="confidentialite.html">Règles de confidentialité</a> · <a href="https://github.com/renaudgo04/signatures-owa">Code source</a> · <a href="https://github.com/renaudgo04/signatures-owa/issues">Signaler un problème</a><br>
+  © 2026 Renaud Godefroid · Licence MIT · Outlook et Exchange sont des marques de Microsoft Corporation, OVHcloud est une marque d'OVH SAS. Projet indépendant, non affilié.
+</div></footer>
+</body>
+</html>

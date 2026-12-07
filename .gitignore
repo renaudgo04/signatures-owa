@@ -1,0 +1,14 @@
+# Paquets générés
+dist/
+*.zip
+*.crx
+*.pem
+
+# Données personnelles : ne jamais publier vos exports de signatures
+signatures-owa-*.json
+prive/
+
+# Système
+.DS_Store
+Thumbs.db
+node_modules/

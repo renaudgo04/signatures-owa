@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Signatures OWA",
+  "short_name": "Signatures OWA",
+  "version": "3.0.0",
+  "description": "Plusieurs signatures HTML pour Outlook Web App (OVH) : prénom variable, images intégrées, synchro avec le compte Google.",
+  "author": "Renaud Godefroid",
+  "homepage_url": "https://github.com/renaudgo04/signatures-owa",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Signatures OWA",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.mail.ovh.net/*"
+      ],
+      "js": [
+        "common.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "insert-default": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Insérer la signature (dernier prénom utilisé sur ce poste)"
+    }
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ]
+}

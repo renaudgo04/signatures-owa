@@ -1,0 +1,46 @@
+/* Signatures OWA — styles du bouton et du menu (Renaud Godefroid) */
+
+.sigowa-menu {
+  position: fixed; z-index: 2147483000; min-width: 240px; max-width: 360px; max-height: 60vh; overflow: auto;
+  background: #fff; border: 1px solid #d6dadd; border-top: 3px solid #2bb5b0; border-radius: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .18); padding: 4px 0; font: 14px "Segoe UI", Tahoma, Arial, sans-serif; color: #2b2f33;
+}
+.sigowa-menu-title { padding: 6px 14px 4px; font-size: 12px; color: #7a8086; text-transform: uppercase; letter-spacing: .04em; }
+.sigowa-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left;
+  border: 0; background: transparent; padding: 8px 14px; font: inherit; color: inherit; cursor: pointer; }
+.sigowa-item:hover, .sigowa-item:focus { background: #e9f7f6; outline: none; }
+.sigowa-secondary { color: #5f666c; font-size: 13px; }
+.sigowa-badge { font-size: 11px; color: #fff; background: #2bb5b0; border-radius: 10px; padding: 1px 8px; white-space: nowrap; }
+.sigowa-sep { height: 1px; background: #e6e9eb; margin: 4px 0; }
+.sigowa-empty { padding: 8px 14px; color: #7a8086; font-style: italic; }
+
+#sigowa-toast {
+  position: fixed; z-index: 2147483001; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: #2b2f33; color: #fff; padding: 9px 18px; border-radius: 4px; border-left: 4px solid #2bb5b0;
+  font: 14px "Segoe UI", Tahoma, Arial, sans-serif; transition: opacity .2s, transform .2s;
+}
+#sigowa-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- v2 : bouton pilule « Choisir la signature » ---------- */
+.sigowa-holder { display: inline-flex !important; align-items: center; vertical-align: middle; margin: 0 6px; }
+button.sigowa-btn {
+  display: inline-flex !important; align-items: center; gap: 7px; height: 32px; padding: 0 14px 0 12px; margin: 0;
+  background: #2bb5b0; color: #fff; border: 0; border-radius: 16px; cursor: pointer;
+  font: 600 14px "Segoe UI", "Segoe UI Web (West European)", Tahoma, Arial, sans-serif; white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .15); transition: background .15s, box-shadow .15s;
+}
+button.sigowa-btn:hover { background: #1f8f8b; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+button.sigowa-btn:focus-visible { outline: 2px solid #1f8f8b; outline-offset: 2px; }
+button.sigowa-btn .sigowa-ico { color: #fff; font-size: 15px; }
+button.sigowa-btn .sigowa-caret { font-size: 11px; opacity: .85; }
+button.sigowa-floating { position: fixed; z-index: 2147482000; }
+
+.sigowa-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 12px 8px; }
+.sigowa-chip { border: 1px solid #d6dadd; background: #fff; border-radius: 14px; padding: 3px 11px; font: 12px "Segoe UI", Tahoma, Arial, sans-serif; color: #4a4f54; cursor: pointer; }
+.sigowa-chip.on { background: #2bb5b0; border-color: #2bb5b0; color: #fff; }
+.sigowa-item { justify-content: flex-start; }
+.sigowa-avatar { width: 30px; height: 30px; border-radius: 50%; background: #e9f7f6; color: #1f8f8b; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex: none; }
+.sigowa-txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.sigowa-name { font-weight: 600; }
+.sigowa-sub { font-size: 12px; color: #7a8086; }
+.sigowa-secondary { padding-left: 14px; }

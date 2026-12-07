@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="images/logo-512.png">
+<title>Signatures OWA · Règles de confidentialité</title>
+<style>
+  :root { --t: #2bb5b0; --t-dark: #16807c; --g: #4a4f54; }
+  body { margin: 0; font: 15px/1.6 "Segoe UI", Tahoma, Arial, sans-serif; color: #2b2f33; background: #f4f6f7; }
+  header { background: #fff; border-bottom: 3px solid var(--t); }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+  header .wrap { display: flex; align-items: center; gap: 14px; padding-top: 18px; padding-bottom: 18px; }
+  header img { width: 48px; height: 48px; }
+  header h1 { font-size: 20px; margin: 0; }
+  header p { margin: 0; color: #6b7177; font-size: 13px; }
+  main { background: #fff; margin: 24px auto; border-radius: 8px; padding: 8px 32px 28px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  h2 { font-size: 17px; margin: 28px 0 8px; padding-left: 10px; border-left: 3px solid var(--t); }
+  .summary { background: #e9f7f6; border-radius: 6px; padding: 14px 18px; margin-top: 22px; }
+  .summary b { color: var(--t-dark); }
+  ul { padding-left: 20px; }
+  footer { text-align: center; font-size: 12px; color: #7a8086; padding: 0 0 28px; }
+  a { color: var(--t-dark); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="images/logo-512.png" alt="">
+  <div><h1>Règles de confidentialité de Signatures OWA</h1><p>Dernière mise à jour : 7 décembre 2026</p></div>
+</div></header>
+
+<main class="wrap">
+  <div class="summary"><b>En bref :</b> Signatures OWA ne collecte aucune donnée, n'utilise aucun serveur, aucune publicité et aucun outil de statistiques. Tout ce que vous saisissez reste dans votre navigateur Chrome et, si vous l'avez activée, dans la synchronisation de votre compte Google.</div>
+
+  <h2>1. Qui sommes-nous</h2>
+  <p>Signatures OWA est une extension pour Google Chrome libre et open source (licence MIT), développée par Renaud Godefroid (Belgique). Elle permet de créer des signatures HTML et de les insérer dans les e-mails rédigés dans Outlook Web App hébergé chez OVHcloud.</p>
+
+  <h2>2. Données traitées</h2>
+  <p>L'extension traite uniquement les informations que vous saisissez vous-même :</p>
+  <ul>
+    <li>les modèles de signature (texte et code HTML) ;</li>
+    <li>la liste de l'équipe : prénom et, si vous les remplissez, nom, fonction, adresse e-mail et téléphone professionnels ;</li>
+    <li>les « infos communes » (par exemple l'adresse e-mail générale ou le téléphone de l'entreprise) ;</li>
+    <li>les images ajoutées aux signatures (logo, bannière, icônes) ;</li>
+    <li>deux réglages propres à l'ordinateur : le dernier prénom utilisé et l'insertion automatique.</li>
+  </ul>
+  <p>L'extension ne lit pas le contenu de vos e-mails, de vos contacts ni de votre agenda. Elle agit seulement dans la fenêtre de rédaction, au moment où vous choisissez une signature, pour y ajouter, remplacer ou retirer la signature.</p>
+
+  <h2>3. Où sont stockées les données</h2>
+  <ul>
+    <li><b>Stockage synchronisé de Chrome</b> (chrome.storage.sync) : modèles, équipe, infos communes et images. Si la synchronisation Chrome est activée, Google les conserve dans votre compte pour les retrouver sur vos autres ordinateurs, selon les règles de confidentialité de Google.</li>
+    <li><b>Stockage local de Chrome</b> (chrome.storage.local) : réglages propres à l'ordinateur.</li>
+  </ul>
+  <p>Aucune donnée n'est envoyée au développeur ni à un autre tiers. Le développeur n'a aucun accès à vos données.</p>
+
+  <h2>4. Autorisations demandées</h2>
+  <ul>
+    <li><b>Stockage</b> : enregistrer vos signatures et vos réglages.</li>
+    <li><b>Accès aux sites *.mail.ovh.net</b> : afficher le bouton « Choisir la signature » et insérer la signature dans le message en cours de rédaction.</li>
+    <li><b>Accès facultatif à d'autres sites</b> : demandé seulement si vous cliquez sur « Intégrer les images ». L'extension télécharge alors une fois les images de votre signature depuis l'adresse indiquée dans votre code HTML, pour les enregistrer dans l'extension. Rien d'autre n'est lu ni envoyé.</li>
+  </ul>
+
+  <h2>5. Ce que l'extension ne fait pas</h2>
+  <ul>
+    <li>Pas de vente, de location ni de partage de données.</li>
+    <li>Pas de publicité, pas de profilage, pas de statistiques d'utilisation, pas de traceur.</li>
+    <li>Pas de code téléchargé depuis Internet : tout le code est inclus dans l'extension.</li>
+    <li>Aucune connexion réseau de la part de l'extension, sauf le téléchargement ponctuel de vos propres images quand vous cliquez sur « Intégrer les images ».</li>
+  </ul>
+
+  <h2>6. Durée de conservation et suppression</h2>
+  <p>Les données restent tant que vous ne les supprimez pas. Vous pouvez supprimer un modèle, une personne, une info commune ou une image à tout moment depuis les réglages. La désinstallation de l'extension efface le stockage local ; pour effacer aussi les données synchronisées, supprimez vos éléments dans les réglages avant de désinstaller, ou effacez les données de synchronisation depuis votre compte Google.</p>
+
+  <h2>7. Vos droits</h2>
+  <p>Conformément au Règlement général sur la protection des données (RGPD), vous disposez d'un droit d'accès, de rectification et d'effacement. Comme toutes les données sont sous votre seul contrôle, vous les exercez directement depuis les réglages de l'extension (consulter, modifier, exporter, supprimer). Si vous saisissez des informations concernant des collègues, veillez à le faire avec leur accord, dans le cadre de votre activité professionnelle.</p>
+
+  <h2>8. Hébergement de cette page</h2>
+  <p>Ces règles sont publiées sur GitHub Pages, à l'adresse <a href="https://renaudgo04.github.io/signatures-owa/confidentialite.html">https://renaudgo04.github.io/signatures-owa/confidentialite.html</a>, et une copie identique est incluse dans l'extension (lien « Confidentialité » des réglages). La page ne contient ni cookie, ni script, ni outil de mesure d'audience. Comme pour tout site, GitHub, qui héberge la page, peut enregistrer des données techniques de connexion (adresse IP, navigateur) pour assurer la sécurité de son service, selon sa propre <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité</a>. Le développeur n'a pas accès à ces données.</p>
+
+  <h2>9. Modifications</h2>
+  <p>Toute modification de ces règles est publiée sur cette page et visible dans l'historique du dépôt GitHub, avec sa date de mise à jour. Si une future version devait traiter des données d'une autre manière, ces règles seraient mises à jour avant la publication de cette version.</p>
+
+  <h2>10. Contact</h2>
+  <p>Pour toute question sur ces règles, ouvrez un ticket sur <a href="https://github.com/renaudgo04/signatures-owa/issues">GitHub</a> ou contactez le développeur via la page de l'extension sur le Chrome Web Store. Le code source étant public, chacun peut vérifier ce que fait l'extension.</p>
+
+  <h2>11. Marques</h2>
+  <p>Outlook, Outlook Web App et Exchange sont des marques de Microsoft Corporation. OVHcloud est une marque d'OVH SAS. Signatures OWA est un outil indépendant, non affilié à Microsoft ni à OVHcloud et non approuvé par eux.</p>
+</main>
+<footer><a href="./">Signatures OWA</a> · <a href="https://github.com/renaudgo04/signatures-owa">Code source</a> · © 2026 Renaud Godefroid · Licence MIT</footer>
+</body>
+</html>
