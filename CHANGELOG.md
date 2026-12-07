@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 3.1.0
+- Guide pour IA : dans **Ce poste & sauvegarde**, téléchargez un fichier `.md` à donner à une IA (ChatGPT, Claude, Gemini…) pour qu'elle crée une signature et le fichier `.json` à importer. Variante avec les réglages actuels (sans les images) pour faire modifier un modèle existant.
+- Le code d'une image (`{{image:logo}}`) se modifie dans l'onglet Images ; les modèles qui l'utilisent sont mis à jour.
+- Les exports indiquent la version 3 du format.
+
 ## 3.0.2
 - « Intégrer les images » enregistre aussitôt le modèle avec les balises `{{image:…}}` : il ne garde plus les liens externes si on oublie de cliquer sur Enregistrer.
 - Le message indique quel site n'a pas fourni son image et comment la remplacer.

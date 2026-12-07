@@ -31,6 +31,7 @@ Le webmail Outlook Web App (Exchange) proposé par OVHcloud ne gère qu'une seul
 - **Remplacement propre** : choisir une autre signature remplace la précédente (et celle d'OWA) ; dans une réponse, la signature se place au-dessus du message cité.
 - **Synchronisation** avec le compte Google connecté à Chrome (`chrome.storage.sync`), import et export en `.json`.
 - **Réglages par ordinateur** : dernier prénom utilisé, insertion automatique dans chaque nouveau message, raccourci clavier `Alt + Maj + S`.
+- **Guide pour IA** : un fichier `.md` à télécharger dans les réglages, à donner à ChatGPT, Claude ou Gemini pour qu'ils créent la signature et le fichier à importer ([extension/guide-ia.md](extension/guide-ia.md)).
 - **Aucune donnée envoyée à un serveur** : pas de backend, pas de statistiques, pas de traceur.
 
 <p align="center">
@@ -72,6 +73,7 @@ extension/          Code de l'extension (à charger dans Chrome)
   options.*         Page de réglages
   popup.*           Fenêtre de l'icône
   privacy.html      Règles de confidentialité
+  guide-ia.md       Guide à donner à une IA (format d'import, balises, règles HTML)
 docs/               Site GitHub Pages (présentation et confidentialité)
 examples/           Équipe et signature d'exemple (fictives)
 store/              Visuels et fiche pour le Chrome Web Store

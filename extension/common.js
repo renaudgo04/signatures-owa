@@ -133,7 +133,7 @@
     { key: 'telephone', label: 'Téléphone personnel' },
     { key: 'initiales', label: 'Initiales (calculées)' }
   ];
-  const norm = (k) => String(k).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+  const norm = (k) => String(k).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
   const TAG_RE = /\{\{\s*([^{}#^\/:]+?)\s*\}\}/g;
   const SECTION_RE = /\{\{\s*([#^])\s*([^{}]+?)\s*\}\}([\s\S]*?)\{\{\s*\/\s*\2\s*\}\}/g;
   const isPersonKey = (k) => TAGS.some((t) => t.key === norm(k));

@@ -108,7 +108,7 @@
       <button id="addPerson" class="primary" type="button">+ Ajouter une personne</button>
 
       <h2 class="spaced">Infos communes</h2>
-      <p class="small">Des balises identiques pour tout le monde (adresse e-mail générale, téléphone de l'entreprise, horaires…). Exemple : nom <code>email_general</code>, valeur <code>info@exemple.be</code>, puis <code>{{email_general}}</code> dans le modèle.</p>
+      <p class="small">Des balises identiques pour tout le monde (adresse e-mail générale, téléphone de l'entreprise, horaires…). Exemple : nom <code>email_general</code>, valeur <code>contact@entreprise.example</code>, puis <code>{{email_general}}</code> dans le modèle.</p>
       <table class="team globals">
         <thead><tr><th>Nom de la balise</th><th>Valeur</th><th></th></tr></thead>
         <tbody id="globalsBody"></tbody>
@@ -121,7 +121,7 @@
   <main class="page" id="page-images" hidden>
     <div class="narrow">
       <h2>Images</h2>
-      <p class="small">Les images sont enregistrées dans l'extension (et synchronisées avec le compte Google) : pas besoin de les héberger sur un site. Elles sont réduites automatiquement. Dans le modèle, utilisez la balise affichée sous chaque image.</p>
+      <p class="small">Les images sont enregistrées dans l'extension (et synchronisées avec le compte Google) : pas besoin de les héberger sur un site. Elles sont réduites automatiquement. Dans le modèle, utilisez la balise affichée sous chaque image ; vous pouvez changer son code (par exemple logo ou banniere), les modèles sont mis à jour.</p>
       <button id="addImage" class="primary" type="button">+ Ajouter une image</button>
       <input id="imageFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
       <label class="check inline"><input type="checkbox" id="imgCompact" checked> Optimiser pour la signature (largeur max. 400 px)</label>
@@ -146,6 +146,14 @@
         <button id="importBtn" class="ghost" type="button">Importer un fichier .json</button>
         <input id="importFile" type="file" accept=".json,application/json" hidden>
       </div>
+
+      <h2>Créer une signature avec une IA</h2>
+      <p class="small">Téléchargez ce guide et donnez-le à une IA (ChatGPT, Claude, Gemini, Copilot…) avec votre demande, par exemple « crée une signature sobre pour mon équipe ». Elle vous rendra un fichier .json à importer ci-dessus. Le guide explique le format du fichier, les balises et les règles pour que la signature s'affiche bien dans toutes les messageries.</p>
+      <div class="actions">
+        <button id="aiGuide" class="ghost" type="button">Télécharger le guide (.md)</button>
+        <button id="aiGuideCtx" class="ghost" type="button">Guide + mes réglages actuels</button>
+      </div>
+      <p class="small">« Guide + mes réglages actuels » ajoute vos modèles, votre équipe, vos infos communes et les codes de vos images (sans les images elles-mêmes), pour demander à l'IA de modifier ce qui existe. Vérifiez ce que vous partagez avec l'IA.</p>
     </div>
   </main>
 

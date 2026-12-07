@@ -8,11 +8,11 @@ globalThis.chrome = {};
 require('../extension/common.js');
 const S = globalThis.SigOWA;
 
-const camille = { prenom: 'Camille', nom: 'Martin', fonction: 'Secrétaire', code: 'CM' };
-const globals = [{ key: 'email_general', value: 'contact@exemple.be' }];
+const camille = { prenom: 'Camille', nom: 'Martin', fonction: 'Chargée de clientèle', code: 'CM' };
+const globals = [{ key: 'email_general', value: 'contact@entreprise.example' }];
 
 test('remplit les balises de personne et les infos communes', () => {
-  assert.equal(S.fill('{{prenom}} · {{ Fonction }} · {{email_general}}', camille, globals), 'Camille · Secrétaire · contact@exemple.be');
+  assert.equal(S.fill('{{prenom}} · {{ Fonction }} · {{email_general}}', camille, globals), 'Camille · Chargée de clientèle · contact@entreprise.example');
 });
 
 test('accepte les accents et la casse dans les balises', () => {

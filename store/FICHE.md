@@ -21,6 +21,7 @@ Signatures OWA ajoute un bouton « Choisir la signature » dans la fenêtre de r
 • Infos communes (adresse générale, téléphone…), blocs conditionnels, plusieurs modèles, aperçu en direct.
 • Dans une réponse, la signature se place au-dessus du message cité ; choisir une autre signature remplace la précédente.
 • Synchronisation avec le compte Google connecté à Chrome, import et export en fichier.
+• Guide à télécharger pour faire créer sa signature par une IA (ChatGPT, Claude, Gemini…), prêt à importer.
 
 Logiciel libre (licence MIT), code source sur GitHub : https://github.com/renaudgo04/signatures-owa
 Aucune donnée envoyée à un serveur, aucune publicité, aucun traceur.

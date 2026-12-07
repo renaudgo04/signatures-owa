@@ -417,7 +417,10 @@ function renderImages() {
     const th = document.createElement('div'); th.className = 'thumb';
     const img = document.createElement('img'); img.src = im.data; img.alt = im.name; th.appendChild(img);
     const nm = document.createElement('input'); nm.type = 'text'; nm.value = im.name; nm.title = 'Nom de l’image';
-    const code = document.createElement('code'); code.textContent = '{{image:' + im.code + '}}';
+    const code = document.createElement('label'); code.className = 'imgcode'; code.title = 'Code de l’image, utilisé dans la balise';
+    const codeIn = document.createElement('input'); codeIn.type = 'text'; codeIn.value = im.code; codeIn.spellcheck = false;
+    code.append('{{image:', codeIn, '}}');
+    codeIn.addEventListener('change', () => renameImageCode(im, codeIn));
     const meta = document.createElement('small'); meta.textContent = im.w + ' × ' + im.h + ' px · ' + Math.round(im.data.length / 1024) + ' Ko';
     nm.addEventListener('change', async () => { im.name = nm.value.trim() || im.name; await persist('Nom enregistré.'); renderTags(); });
     const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'ghost small-btn'; copy.textContent = 'Copier la balise';
@@ -436,14 +439,68 @@ function renderImages() {
   });
 }
 
+/* Change le code d'une image et met à jour les balises {{image:…}} de tous les modèles. */
+async function renameImageCode(im, input) {
+  const next = SigOWA.imageCode(input.value);
+  if (next === im.code) { input.value = im.code; return; }
+  if (state.images.some((x) => x !== im && x.code === next)) {
+    input.value = im.code;
+    return status('Le code « ' + next + ' » est déjà utilisé par une autre image.', false);
+  }
+  const re = new RegExp('\\{\\{\\s*image\\s*:\\s*' + im.code.replace(/[-]/g, '\\-') + '\\s*\\}\\}', 'gi');
+  const repl = '{{image:' + next + '}}';
+  const before = { code: im.code, html: state.templates.map((t) => t.html) };
+  state.templates.forEach((t) => { t.html = t.html.replace(re, repl); });
+  im.code = next;
+  if (!(await persist('Code de l’image changé : {{image:' + next + '}}.'))) {
+    im.code = before.code;
+    state.templates.forEach((t, i) => { t.html = before.html[i]; });
+    input.value = im.code;
+    return;
+  }
+  if (currentId) {
+    const wasDirty = dirty;
+    loadEditor(currentHtml().replace(re, repl));
+    dirty = wasDirty;
+  }
+  renderImages(); renderTags(); renderPreview();
+}
+
 /* ---------- import / export ---------- */
 function exportJson() {
-  const data = { app: 'Signatures OWA', version: 2, exported: new Date().toISOString(), templates: state.templates, people: state.people, globals: state.globals, images: state.images, defaultTemplateId: state.defaultTemplateId };
+  const data = { app: 'Signatures OWA', version: 3, exported: new Date().toISOString(), templates: state.templates, people: state.people, globals: state.globals, images: state.images, defaultTemplateId: state.defaultTemplateId };
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
   a.download = 'signatures-owa-' + new Date().toISOString().slice(0, 10) + '.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* Guide pour une IA (fichier guide-ia.md de l'extension), avec ou sans les réglages actuels. */
+async function downloadGuide(withContext) {
+  let md;
+  try { md = await (await fetch(chrome.runtime.getURL('guide-ia.md'))).text(); } catch (e) { return status('Guide introuvable.', false); }
+  if (withContext) {
+    const ctx = {
+      app: 'Signatures OWA', version: 3,
+      templates: state.templates.map((t) => ({ id: t.id, name: t.name, html: t.html })),
+      defaultTemplateId: state.defaultTemplateId,
+      people: state.people.map((p) => { const q = {}; FIELDS.forEach((f) => { if (p[f]) q[f] = p[f]; }); return q; }),
+      globals: state.globals,
+      images: []
+    };
+    const codes = state.images.map((im) => '- `{{image:' + im.code + '}}` : ' + im.name + ' (' + im.w + ' × ' + im.h + ' px)').join('\n') || '- (aucune image)';
+    md += '\n---\n\n## Réglages actuels de l\'utilisateur\n\n' +
+      'Images déjà enregistrées dans l\'extension (réutilise ces codes, ne les recrée pas) :\n\n' + codes + '\n\n' +
+      'Modèles, équipe et infos communes actuels. Pour modifier un modèle existant, livre un fichier qui ne contient que le modèle modifié (avec un nouveau nom) ; ne remets pas les personnes et infos communes déjà présentes.\n\n' +
+      '```json\n' + JSON.stringify(ctx, null, 2) + '\n```\n';
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
+  a.download = withContext ? 'signatures-owa-guide-ia-avec-reglages.md' : 'signatures-owa-guide-ia.md';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  status('Guide téléchargé : donnez-le à votre IA avec votre demande.');
 }
 
 async function importJson(file) {
@@ -736,6 +793,8 @@ $('autoInsert').addEventListener('change', async (e) => {
   status(e.target.checked ? 'Insertion automatique activée sur ce poste.' : 'Insertion automatique désactivée sur ce poste.');
 });
 $('export').addEventListener('click', exportJson);
+$('aiGuide').addEventListener('click', () => downloadGuide(false));
+$('aiGuideCtx').addEventListener('click', () => downloadGuide(true));
 $('importBtn').addEventListener('click', () => $('importFile').click());
 $('importFile').addEventListener('change', (e) => { if (e.target.files[0]) importJson(e.target.files[0]); e.target.value = ''; });
 
