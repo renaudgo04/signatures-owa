@@ -84,7 +84,7 @@ https://*.mail.ovh.net/* : afficher le bouton « Choisir la signature » dans le
 **Envoyer pour examen**. Cocher « Publier automatiquement après l'examen » si souhaité. Compter quelques jours (plus long à cause de l'autorisation d'hôte facultative).
 
 ## 6. Après publication
-- Remplacer « (lien à venir) » dans `README.md` et « Lien bientôt disponible » dans `docs/index.html` par le lien du Store.
+- Le lien du Store (https://chromewebstore.google.com/detail/bjjbgebjcofbnldemkbbdbciacmmdhcj) figure déjà dans `README.md` et `docs/index.html`.
 - La version du Store a un autre identifiant que la version chargée depuis le code source : ses données synchronisées ne suivent pas. Exporter depuis l'ancienne, puis Importer dans la nouvelle.
 
 Les captures utilisent une entreprise fictive (« Horizon Conseil ») : aucune donnée réelle.
